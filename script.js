@@ -231,7 +231,7 @@ if (year) year.textContent = new Date().getFullYear();
 // Show the newest home-page story once per browser for each published news item.
 (() => {
   const modal = document.querySelector('#breaking-news-modal');
-  const latestCard = document.querySelector('#noticias .news-grid .news-card[href^="novedades.html"]');
+  const latestCard = document.querySelector('#noticias .news-grid .news-card[data-version]');
   if (!modal || !latestCard) return;
 
   const title = latestCard.querySelector('h3')?.textContent.trim();
