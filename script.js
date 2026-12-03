@@ -240,7 +240,10 @@ if (year) year.textContent = new Date().getFullYear();
   if (!title || !image) return;
 
   const showThrough = latestCard.dataset.showThrough;
-  if (showThrough && Date.now() > new Date(`${showThrough}T23:59:59-05:00`).getTime()) return;
+  if (showThrough && Date.now() > new Date(`${showThrough}T23:59:59-05:00`).getTime()) {
+    latestCard.hidden = true;
+    return;
+  }
 
   const storyKey = `${latestCard.getAttribute('href')}|${title}|${date || ''}|${latestCard.dataset.version || ''}|${image.currentSrc || image.src}`;
   const storageKey = 'eloy-alfaro-seen-breaking-news-session';
