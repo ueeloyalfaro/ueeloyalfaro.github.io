@@ -7,7 +7,9 @@
   const image = section.querySelector(".schedule-image");
   const download = section.querySelector(".schedule-download");
   if (!schedules.length) { section.hidden = true; return; }
-  const label = (item) => item.parallel ? `Jornada matutina · Paralelo ${item.parallel}` : "Jornada matutina";
+  const shift = document.body.dataset.courseShift || "matutina";
+  const shiftLabel = shift.charAt(0).toUpperCase() + shift.slice(1);
+  const label = (item) => item.parallel ? `Jornada ${shiftLabel} · Paralelo ${item.parallel}` : `Jornada ${shiftLabel}`;
   select.innerHTML = schedules.map((item, index) => `<option value="${index}">${label(item)}</option>`).join("");
   const showSchedule = () => {
     const item = schedules[Number(select.value)] || schedules[0];

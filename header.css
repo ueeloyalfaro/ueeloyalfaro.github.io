@@ -464,6 +464,23 @@ body.program-detail-page .program-closing-photo{
   overflow:hidden;border-radius:18px;color:#fff;background-image:linear-gradient(90deg,rgba(12,49,31,.83),rgba(20,83,50,.48) 57%,rgba(20,83,50,.12)),var(--program-close-image);
   background-size:cover;background-position:center;box-shadow:0 22px 55px #174b3526
 }
+body.program-detail-page.page-basica-media .program-closing-photo{background-image:linear-gradient(90deg,rgba(12,49,31,.66),rgba(20,83,50,.25) 57%,rgba(20,83,50,.06)),var(--program-close-image);background-position:center 46%}
+body.page-basica-media .media-actividad-video{padding:clamp(22px,4vw,40px);border:1px solid #dce9df;border-radius:24px;background:linear-gradient(135deg,#edf6ee,#e4eee8 55%,#f7f4e9);box-shadow:0 18px 42px #174b3512}
+body.page-basica-media .media-actividad-video video{display:block;width:100%;max-height:600px;aspect-ratio:16/9;object-fit:contain;border-radius:16px;background:#183426;box-shadow:0 12px 32px #173b2b25}
+body.page-basica-media .media-actividad-video .video-copy h2{color:#164b32;font-size:clamp(28px,3.4vw,42px)}
+body.course-detail-page .course-gallery-section{max-width:1240px;margin:0 auto;padding:38px 20px 28px}
+body.course-detail-page .course-schedule-note{margin:8px 0 18px;padding:12px 16px;border-left:4px solid #c99839;border-radius:0 10px 10px 0;background:#fbf5e8;color:#66542d;font-size:14px;line-height:1.55}
+body.course-detail-page .course-gallery-title{margin:10px 0;color:#164b32;font:600 clamp(30px,4vw,44px)/1.12 var(--display)}
+body.course-detail-page .course-gallery-intro{max-width:720px;margin:0 0 20px;color:#5c6c63;line-height:1.7}
+body.course-detail-page .course-photo-group{margin:26px 0 42px}
+body.course-detail-page .course-photo-group h2{margin:0 0 16px;color:#145332;font:600 clamp(24px,3vw,34px)/1.2 var(--display)}
+body.course-detail-page .course-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body.course-detail-page .course-gallery-item{position:relative;display:block;min-width:0;aspect-ratio:4/3;padding:0;overflow:hidden;border:0;border-radius:12px;background:#e8eee8;cursor:zoom-in;text-align:left}
+body.course-detail-page .course-gallery-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s,filter .35s}
+body.course-detail-page .course-gallery-item:hover img{transform:scale(1.04);filter:brightness(.8)}
+body.course-detail-page .course-gallery-item span{position:absolute;inset:auto 0 0;padding:24px 12px 10px;background:linear-gradient(transparent,#102b20c9);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em}
+@media(max-width:850px){body.course-detail-page .course-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media(max-width:560px){body.course-detail-page .course-gallery-section{padding:30px 10px 20px}body.course-detail-page .course-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.course-detail-page .course-gallery-item{border-radius:8px}}
 body.program-detail-page .program-closing-photo::after{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(0deg,#0c311f55,transparent 70%)}
 body.program-detail-page .program-closing-photo>div{max-width:650px}
 body.program-detail-page .program-closing-photo .section-kicker{color:#f2d58b}
@@ -572,3 +589,20 @@ body[data-course-level="tecnico"] .bachillerato-experience-kicker{color:#e9d783}
 body[data-course-level="tecnico"] .bachillerato-experience-number{border-radius:12px;background:#c9363e}
 body[data-course-level="tecnico"] .bachillerato-experience-intro h2{color:#123e32}
 @media(max-width:760px){.bachillerato-experience{grid-template-columns:1fr;grid-template-areas:"photo" "copy";min-height:0;border-radius:18px}.bachillerato-experience:nth-of-type(even){grid-template-areas:"photo" "copy"}.bachillerato-experience-photo,.bachillerato-experience-photo img{height:300px;min-height:300px}.bachillerato-experience-copy{padding:1.5rem 1.4rem 1.8rem}.bachillerato-experience-copy h2{font-size:clamp(1.8rem,8vw,2.5rem)}.bachillerato-experience-copy p{font-size:1rem}.bachillerato-experience-number{top:16px;left:16px;width:48px;height:48px}.bachillerato-experience:nth-of-type(even) .bachillerato-experience-number{left:auto;right:16px}}
+
+/* Cards and placeholders for course media awaiting real uploads. */
+body.page-basica-media .media-video-pending{display:grid;min-height:260px;aspect-ratio:16/9;place-content:center;justify-items:center;gap:10px;padding:24px;border:1px solid #dce9df;border-radius:16px;background:linear-gradient(135deg,#174b35b8,#174b3570),url("assets/educacion-media/video-fondo-comunidad.svg") center/cover;color:#fff;text-align:center;box-shadow:0 12px 32px #173b2b25}
+body.page-basica-media .media-video-pending>span{display:grid;width:58px;height:58px;place-items:center;border:1px solid #ffffff9c;border-radius:50%;background:#ffffff20;font-size:20px}
+body.page-basica-media .media-video-pending strong{font-size:clamp(22px,3vw,32px)}
+body.page-basica-media .media-video-pending small{max-width:420px;color:#f4f8f4;line-height:1.5}
+body.course-detail-page .course-reflections{max-width:1240px;margin:0 auto 48px;padding:0 20px}
+body.course-detail-page .course-reflections-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body.course-detail-page .course-reflection-card{min-height:220px;padding:24px;border:1px solid #e1e9e1;border-top:4px solid #1b9c58;border-radius:14px;background:linear-gradient(145deg,#fff,#f4f8f2);box-shadow:0 12px 28px #1946300b}
+body.course-detail-page .course-reflection-card:nth-child(2){border-top-color:#c9363e}
+body.course-detail-page .course-reflection-card:nth-child(3){border-top-color:#c99839}
+body.course-detail-page .course-reflection-card .course-journey-copy{padding:0}
+body.course-detail-page .course-reflection-card h2{margin:.7rem 0;color:#164b32;font-size:clamp(20px,2vw,25px);line-height:1.18}
+body.course-detail-page .course-gallery-pending{max-width:1240px;margin:26px auto 32px;padding:clamp(24px,4vw,42px);border:1px solid #dce9df;border-radius:18px;background:linear-gradient(135deg,#f3f8f2,#fff);text-align:center}
+body.course-detail-page .course-gallery-pending h2{margin:10px 0;color:#164b32;font:600 clamp(26px,3.5vw,38px)/1.12 var(--display)}
+body.course-detail-page .course-gallery-pending p{max-width:620px;margin:0 auto;color:#5c6c63;line-height:1.65}
+@media(max-width:700px){body.course-detail-page .course-reflections-grid{grid-template-columns:1fr}body.course-detail-page .course-reflection-card{min-height:0}body.course-detail-page .course-gallery-pending{margin-right:12px;margin-left:12px}}
