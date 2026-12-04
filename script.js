@@ -343,15 +343,13 @@ if (carousel) {
   dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
   let autoplay;
   const startAutoplay = () => {
-    if (!autoplay) autoplay = window.setInterval(() => showSlide(activeSlide + 1), 3800);
+    if (!autoplay) autoplay = window.setInterval(() => showSlide(activeSlide + 1), 1800);
   };
   const stopAutoplay = () => {
     window.clearInterval(autoplay);
     autoplay = null;
   };
   startAutoplay();
-  carousel.addEventListener('mouseenter', stopAutoplay);
-  carousel.addEventListener('mouseleave', startAutoplay);
   carousel.addEventListener('focusin', stopAutoplay);
   carousel.addEventListener('focusout', startAutoplay);
 }
