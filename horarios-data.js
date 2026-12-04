@@ -2,7 +2,7 @@ window.HORARIOS_AULA = [
   {
     "page": 1,
     "grade": "Primero de Básica",
-    "parallel": "",
+    "parallel": "A",
     "level": "elemental",
     "days": [
       [
