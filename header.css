@@ -659,3 +659,76 @@ video{background-color:#123b2a}
   .footer-about{grid-column:auto}
   .copyright-line{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
 }
+
+/* Noticias y Vida Estudiantil: apilar el contenido en móvil y quitar alturas de escritorio. */
+@media(max-width:760px){
+  .page-vida-estudiantil .student-events .dece-event,
+  .page-vida-estudiantil .student-events .civica-life-link,
+  .page-vida-estudiantil .student-events .desfile-life-link>a{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start;
+    gap:14px;
+    width:100%;
+    height:auto!important;
+    min-height:0!important;
+    margin:0 0 20px;
+    padding:16px 15px 21px;
+  }
+  .page-vida-estudiantil .student-events .dece-event-photo,
+  .page-vida-estudiantil .student-events .civica-photo{
+    width:100%;
+    height:clamp(230px,68vw,330px)!important;
+    min-height:0!important;
+    margin:0;
+  }
+  .page-vida-estudiantil .student-events .dece-event-photo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  .page-vida-estudiantil .student-events .dece-event-copy{
+    width:100%;
+    min-width:0;
+    max-width:68ch;
+    margin:0 auto;
+  }
+  .page-vida-estudiantil .student-events .dece-event-copy small{font-size:11px;line-height:1.45}
+  .page-vida-estudiantil .student-events .dece-event-copy h3{margin:8px 0 12px;font-size:clamp(25px,7vw,32px);line-height:1.12;text-wrap:balance}
+  .page-vida-estudiantil .student-events .dece-event-copy p{margin:0 0 12px;font-size:15px;line-height:1.62}
+  .page-vida-estudiantil .student-events .desfile-life-link img{
+    width:100%;
+    height:clamp(230px,68vw,330px)!important;
+    min-height:0!important;
+    object-fit:cover;
+  }
+  .page-vida-estudiantil .student-events .desfile-life-link>a>span{padding:5px 2px 3px}
+
+  .page-novedades .latest-news-inline{margin:18px 12px 30px;padding:16px;border-radius:14px}
+  .latest-news-heading{gap:8px;margin-bottom:14px}
+  .latest-news-heading h3{max-width:none;margin:6px 0 0;font-size:clamp(25px,7vw,32px);line-height:1.14;text-wrap:balance}
+  .latest-news-lead{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px;align-items:start}
+  .latest-news-lead>img,
+  .page-novedades .news-poster .latest-news-lead>img.news-poster-image{
+    width:100%;
+    height:auto;
+    min-height:0;
+    max-height:380px;
+    object-fit:contain;
+    border-width:4px;
+  }
+  .latest-news-lead>div{min-width:0;width:100%}
+  .latest-news-lead p,.latest-news-lead p:not(.latest-news-summary){margin:0 0 12px;font-size:16px!important;line-height:1.62}
+  .latest-news-lead .latest-news-summary{margin-bottom:12px;font-size:18px!important;line-height:1.5}
+  .latest-news-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .latest-news-video-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .page-vida-estudiantil .student-events .dece-event,
+  .page-vida-estudiantil .student-events .civica-life-link,
+  .page-vida-estudiantil .student-events .desfile-life-link>a{padding:13px 12px 18px}
+  .page-novedades .latest-news-inline{margin-right:10px;margin-left:10px;padding:13px}
+  .latest-news-label{font-size:10px}
+  .latest-news-heading h3{font-size:25px}
+  .latest-news-lead>img,.page-novedades .news-poster .latest-news-lead>img.news-poster-image{max-height:340px}
+}
