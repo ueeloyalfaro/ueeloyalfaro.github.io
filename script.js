@@ -632,3 +632,19 @@ if (newsCollage) {
 
 
 
+
+// Activa los videos de YouTube al pulsar la portada institucional.
+document.addEventListener('click', (event) => {
+  const cover = event.target.closest('[data-youtube-play]');
+  if (!cover) return;
+  const videoId = cover.getAttribute('data-youtube-play');
+  const title = cover.getAttribute('data-video-title') || 'Video institucional';
+  const frame = document.createElement('iframe');
+  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?controls=1&playsinline=1&autoplay=1`;
+  frame.title = title;
+  frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.allowFullscreen = true;
+  frame.loading = 'lazy';
+  cover.replaceWith(frame);
+});
