@@ -146,6 +146,44 @@ if (studentPhotoBackdrop) {
   window.addEventListener('scroll', updateStudentStaticPhoto, { passive: true });
   window.addEventListener('resize', updateStudentStaticPhoto, { passive: true });
 }
+const coursePhotoScenes = [...document.querySelectorAll('body.course-detail-page .course-photo-scene[data-pin-image]')];
+const coursePhotoPins = coursePhotoScenes.map((section, index) => ({
+  section,
+  end: coursePhotoScenes[index + 1] || document.querySelector('.course-gallery-section'),
+  image: section.dataset.pinImage,
+  position: section.dataset.pinPosition || '36%'
+}));
+const coursePhotoBackdrop = coursePhotoPins.length ? document.createElement('div') : null;
+if (coursePhotoBackdrop) {
+  coursePhotoBackdrop.className = 'course-photo-fixed-backdrop';
+  coursePhotoBackdrop.setAttribute('aria-hidden', 'true');
+  document.body.prepend(coursePhotoBackdrop);
+}
+const updateCoursePhotoPin = () => {
+  if (!coursePhotoBackdrop) return;
+  const backdropTop = coursePhotoBackdrop.getBoundingClientRect().top;
+  const activePin = coursePhotoPins.map(({ section, image, position }) => {
+    const rect = section.getBoundingClientRect();
+    return {
+      image,
+      position,
+      visible: rect.bottom > backdropTop && rect.top < window.innerHeight
+    };
+  }).find(({ visible }) => visible);
+  document.body.classList.toggle('has-course-photo-pinned', Boolean(activePin));
+  if (activePin) {
+    coursePhotoBackdrop.style.setProperty('--course-fixed-image', `url("${activePin.image}")`);
+    coursePhotoBackdrop.style.setProperty('--course-photo-position', activePin.position);
+  } else {
+    coursePhotoBackdrop.style.removeProperty('--course-fixed-image');
+    coursePhotoBackdrop.style.removeProperty('--course-photo-position');
+  }
+};
+if (coursePhotoBackdrop) {
+  updateCoursePhotoPin();
+  window.addEventListener('scroll', updateCoursePhotoPin, { passive: true });
+  window.addEventListener('resize', updateCoursePhotoPin, { passive: true });
+}
 const pinBackdropSections = [
   { section: document.querySelector('.page-inicio .photo-only-stage'), end: document.querySelector('.page-inicio #vida'), reverseStart: document.querySelector('.page-inicio #oferta'), image: 'assets/feria-proyectos.jpg', endBeforeViewport: true },
   { section: document.querySelector('.page-inicio #contacto'), end: document.querySelector('.page-inicio .site-footer'), image: 'assets/feria-proyectos.jpg' }
