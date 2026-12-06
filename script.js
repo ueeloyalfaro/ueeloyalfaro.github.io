@@ -285,9 +285,14 @@ if (year) year.textContent = new Date().getFullYear();
 
   const storyKey = `${latestCard.getAttribute('href')}|${title}|${date || ''}|${latestCard.dataset.version || ''}|${image.currentSrc || image.src}`;
   const storageKey = 'eloy-alfaro-seen-breaking-news-session';
+  const mobileViewport = window.matchMedia('(max-width: 620px)').matches;
   try {
-    if (sessionStorage.getItem(storageKey) === storyKey) return;
-    sessionStorage.setItem(storageKey, storyKey);
+    // On phones, reopen the current announcement whenever the home page is opened.
+    // Desktop keeps the one-per-session behavior to avoid interrupting repeat visits.
+    if (!mobileViewport) {
+      if (sessionStorage.getItem(storageKey) === storyKey) return;
+      sessionStorage.setItem(storageKey, storyKey);
+    }
   } catch {
     // Still show the notice for this page load if browser storage is unavailable.
   }
